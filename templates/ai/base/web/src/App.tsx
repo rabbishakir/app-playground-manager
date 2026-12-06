@@ -29,12 +29,12 @@ export default function App() {
 
   return (
     <main className="mx-auto flex h-screen max-w-2xl flex-col p-6">
-      <h1 className="text-2xl font-bold text-indigo-600">@@APP_NAME@@</h1>
+      <h1 className="text-2xl font-bold text-slate-800">@@APP_NAME@@</h1>
       <div className="mt-4 flex-1 space-y-3 overflow-y-auto">
         {messages.length === 0 && <p className="text-slate-500">Ask something to get started.</p>}
         {messages.map((m, i) => (
           <div key={i} className={m.role === 'user' ? 'text-right' : ''}>
-            <span className={`inline-block max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2 ${m.role === 'user' ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-200'}`}>{m.content}</span>
+            <span className={`inline-block max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2 ${m.role === 'user' ? 'bg-slate-800 text-white' : 'bg-white border border-slate-200'}`}>{m.content}</span>
           </div>
         ))}
         {busy && <p className="text-slate-400">Thinking…</p>}
@@ -42,7 +42,7 @@ export default function App() {
       </div>
       <form onSubmit={send} className="mt-4 flex gap-2">
         <input className="flex-1 rounded-lg border border-slate-300 px-3 py-2" value={text} onChange={(e) => setText(e.target.value)} placeholder="Message" />
-        <button disabled={busy} className="rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white disabled:opacity-50">Send</button>
+        <button disabled={busy} className="rounded-lg bg-slate-800 px-4 py-2 font-medium text-white disabled:opacity-50">Send</button>
       </form>
     </main>
   )

@@ -33,11 +33,11 @@ export default function App() {
 
   return (
     <main className="mx-auto max-w-xl p-8">
-      <h1 className="text-3xl font-bold text-indigo-600">@@APP_NAME@@</h1>
+      <h1 className="text-3xl font-bold text-slate-800">@@APP_NAME@@</h1>
       <p className="mt-1 text-slate-600">React + Express + PostgreSQL. Notes are stored in your project database.</p>
       <form onSubmit={add} className="mt-6 flex gap-2">
         <input className="flex-1 rounded-lg border border-slate-300 px-3 py-2" value={text} onChange={(e) => setText(e.target.value)} placeholder="Write a note" />
-        <button className="rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700">Add</button>
+        <button className="rounded-lg bg-slate-800 px-4 py-2 font-medium text-white hover:bg-slate-900">Add</button>
       </form>
       {error && <p className="mt-4 text-red-600">{error}</p>}
       <ul className="mt-6 space-y-2">
