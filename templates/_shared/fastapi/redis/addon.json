@@ -1,0 +1,4 @@
+{ "label": "Redis", "description": "Private Redis container for this project",
+  "env": { "REDIS_URL": "redis://:@@SECRET:redis@@@redis:6379" },
+  "compose": { "services": { "redis": { "image": "redis:7-alpine", "command": ["redis-server", "--appendonly", "yes", "--requirepass", "@@SECRET:redis@@"], "volumes": ["redis_data:/data"] } }, "volumes": { "redis_data": {} } },
+  "inject": { "PIP": ["redis>=5.2,<6"], "IMPORTS": ["from app.features import redis_cache"], "USES": ["    redis_cache,"] } }

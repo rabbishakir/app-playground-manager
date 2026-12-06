@@ -1,0 +1,2 @@
+{ "label": "Automated tests", "description": "pytest + FastAPI TestClient",
+  "inject": { "PIP": ["pytest>=8,<9", "httpx>=0.27,<1"] } }

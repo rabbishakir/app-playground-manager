@@ -1,0 +1,2 @@
+{ "label": "Notes example", "description": "Notes CRUD API on PostgreSQL",
+  "inject": { "IMPORTS": ["import * as notes from './features/notes.js';"], "USES": ["  notes,"] } }

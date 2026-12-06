@@ -1,0 +1,2 @@
+{ "label": "MySQL", "description": "Dedicated database on the shared server", "group": "database", "needs": ["mysql"],
+  "env": { "DB_CONNECTION": "mysql", "DB_HOST": "@@MYSQL_HOST@@", "DB_PORT": "@@MYSQL_PORT@@", "DB_DATABASE": "@@MYSQL_DB@@", "DB_USERNAME": "@@MYSQL_USER@@", "DB_PASSWORD": "@@MYSQL_PASSWORD@@" } }

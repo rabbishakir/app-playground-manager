@@ -1,0 +1,4 @@
+{ "label": "SQLite", "description": "File database on a persistent volume (sqlite3)",
+  "env": { "SQLITE_PATH": "/app/data/app.db" },
+  "compose": { "merge": { "app": { "volumes": ["app_data:/app/data"] } }, "volumes": { "app_data": {} } },
+  "inject": { "IMPORTS": ["from app.features import sqlite"], "USES": ["    sqlite,"] } }

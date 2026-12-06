@@ -1,0 +1,4 @@
+{ "label": "MySQL", "description": "Dedicated database on the shared server", "needs": ["mysql"],
+  "npm": { "mysql2": "^3.11.5" },
+  "env": { "MYSQL_URL": "@@MYSQL_URL@@" },
+  "inject": { "IMPORTS": ["import * as mysql from './features/mysql.js';"], "USES": ["  mysql,"] } }

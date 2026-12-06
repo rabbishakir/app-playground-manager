@@ -1,0 +1,20 @@
+{
+  "label": "AI App",
+  "description": "FastAPI backend that calls the Claude API + React chat UI. Add your ANTHROPIC_API_KEY to .env.",
+  "runtime": "Python FastAPI + React",
+  "category": "AI",
+  "order": 70,
+  "include": [{ "template": "fastapi", "to": "api/" }, { "template": "react", "to": "web/" }],
+  "forceAddons": ["chat"],
+  "addonDirs": [{ "dir": "_shared/fastapi", "root": "api/" }],
+  "appPort": 8000,
+  "env": { "ANTHROPIC_API_KEY": "", "ANTHROPIC_MODEL": "claude-sonnet-5-5" },
+  "route": { "service": "web", "port": 80 },
+  "dbServices": ["api"],
+  "envServices": ["api"],
+  "services": {
+    "web": { "build": "./web", "depends_on": ["api"] },
+    "api": { "build": "./api" }
+  },
+  "addons": ["postgresql", "redis", "testing"]
+}

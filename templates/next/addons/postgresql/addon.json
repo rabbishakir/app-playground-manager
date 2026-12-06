@@ -1,0 +1,3 @@
+{ "label": "PostgreSQL", "description": "Dedicated database on the shared server (pg)", "needs": ["postgres"],
+  "npm": { "pg": "^8.13.1" }, "npmDev": { "@types/pg": "^8.11.10" },
+  "env": { "DATABASE_URL": "@@PG_URL@@" } }

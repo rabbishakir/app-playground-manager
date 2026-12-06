@@ -1,0 +1,3 @@
+{ "label": "Swagger UI", "description": "Interactive API docs at /docs",
+  "npm": { "swagger-ui-express": "^5.0.1" },
+  "inject": { "IMPORTS": ["import * as swagger from './features/swagger.js';"], "USES": ["  swagger,"] } }

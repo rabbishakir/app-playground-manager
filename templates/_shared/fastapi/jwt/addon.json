@@ -1,0 +1,3 @@
+{ "label": "JWT auth", "description": "Login endpoint + dependency for protected routes (credentials in .env)",
+  "env": { "JWT_SECRET": "@@SECRET:jwt@@", "ADMIN_USER": "admin", "ADMIN_PASSWORD": "@@SECRET:admin@@" },
+  "inject": { "PIP": ["pyjwt>=2.10,<3"], "IMPORTS": ["from app.features import jwt_auth"], "USES": ["    jwt_auth,"] } }

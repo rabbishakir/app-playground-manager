@@ -1,0 +1,2 @@
+{ "label": "jQuery 3", "description": "DOM helper (CDN)",
+  "inject": { "BODY_END": ["  <script src=\"https://code.jquery.com/jquery-3.7.1.min.js\"></script>"] } }

@@ -1,0 +1,6 @@
+app/vendor
+app/node_modules
+app/.env
+app/storage/logs/*
+.git
+.env

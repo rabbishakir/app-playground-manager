@@ -1,0 +1,16 @@
+{
+  "label": "PHP App (Laravel)",
+  "description": "Laravel scaffolded with Composer on PHP 8.3 + Apache. SQLite by default, or MySQL/PostgreSQL.",
+  "runtime": "PHP 8.3 / Laravel",
+  "category": "Full-stack",
+  "order": 60,
+  "scaffold": "laravel",
+  "route": { "service": "app", "port": 80 },
+  "services": { "app": { "build": ".", "volumes": ["app_data:/data"] } },
+  "volumes": { "app_data": {} },
+  "env": {
+    "APP_ENV": "production", "APP_DEBUG": "false", "LOG_CHANNEL": "stderr",
+    "DB_CONNECTION": "sqlite", "DB_DATABASE": "/data/database.sqlite"
+  },
+  "addons": ["mysql", "postgresql", "sqlite", "redis"]
+}

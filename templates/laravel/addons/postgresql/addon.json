@@ -1,0 +1,2 @@
+{ "label": "PostgreSQL", "description": "Dedicated database on the shared server", "group": "database", "needs": ["postgres"],
+  "env": { "DB_CONNECTION": "pgsql", "DB_HOST": "@@PG_HOST@@", "DB_PORT": "@@PG_PORT@@", "DB_DATABASE": "@@PG_DB@@", "DB_USERNAME": "@@PG_USER@@", "DB_PASSWORD": "@@PG_PASSWORD@@" } }

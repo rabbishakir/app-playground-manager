@@ -1,0 +1,11 @@
+{
+  "label": "Python App (Flask)",
+  "description": "Flask app with blueprints and gunicorn. Good for small tools and automation.",
+  "runtime": "Python 3.12 / Flask",
+  "category": "Backend",
+  "order": 45,
+  "route": { "service": "app", "port": 5000 },
+  "services": { "app": { "build": "." } },
+  "addonDirs": [{ "dir": "_shared/flask", "root": "" }],
+  "addons": ["postgresql", "mysql", "mongodb", "redis", "sqlite", "jwt", "swagger", "testing"]
+}

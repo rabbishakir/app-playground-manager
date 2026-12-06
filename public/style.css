@@ -1,0 +1,45 @@
+:root{--bg:#f6f7fb;--card:#fff;--ink:#141a2e;--mute:#667089;--line:#dfe3ee;--brand:#4f46e5;--brand-d:#4338ca;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.5rem;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-weight:700;font-size:1.05rem}.logo{color:var(--brand)}
+nav{display:flex;gap:.25rem}
+.tab{border:0;background:none;padding:.5rem .9rem;border-radius:8px;cursor:pointer;color:var(--mute);font:inherit}
+.tab.active{background:#eef0ff;color:var(--brand);font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:1.5rem}
+h1{margin:.2rem 0 1rem;font-size:1.5rem}h2{margin:1.6rem 0 .6rem;font-size:1rem;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.row{display:flex;align-items:center;justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.8rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;cursor:pointer;transition:.12s}
+.card:hover{border-color:#b9bdf7}.card.chosen{border:2px solid var(--brand);padding:calc(.9rem - 1px) calc(1rem - 1px)}
+.card b{display:block}.card small{color:var(--mute)}.card .cat{float:right;font-size:.7rem;color:var(--brand);background:#eef0ff;border-radius:99px;padding:.05rem .5rem}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:700px){.form{grid-template-columns:1fr}}
+label{display:block;font-weight:500}input[type=text],input:not([type]){display:block;width:100%;margin-top:.3rem;padding:.6rem .7rem;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+input:focus{outline:2px solid #c7c9fb;border-color:var(--brand)}
+.hint{color:var(--mute);margin:.4rem 0 0;font-size:.85rem}
+.addons{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.4rem .8rem}
+.check{display:flex;align-items:center;gap:.5rem;font-weight:400;margin:.35rem 0}.check input{width:auto;margin:0}
+.check small{color:var(--mute)}
+button{font:inherit;cursor:pointer}
+.primary{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:.65rem 1.2rem;font-weight:600}.primary:hover{background:var(--brand-d)}.primary:disabled{opacity:.5;cursor:default}
+.ghost{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.4rem .8rem}.ghost:hover{border-color:#b9bdf7}
+.danger{color:var(--bad)}
+.actions{margin:1.2rem 0}
+.projects{display:grid;gap:.8rem}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;display:grid;gap:.6rem}
+.proj .top{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.proj .name{font-weight:700;font-size:1.05rem}
+.proj .meta{color:var(--mute);font-size:.85rem}
+.proj .btns{display:flex;gap:.4rem;flex-wrap:wrap}
+.pill{font-size:.75rem;padding:.1rem .6rem;border-radius:99px;font-weight:600}
+.pill.running{background:#dcfce7;color:var(--ok)}.pill.stopped,.pill.not-deployed{background:#f1f2f6;color:var(--mute)}.pill.partial{background:#fef3c7;color:var(--warn)}
+.tag{font-size:.72rem;background:#f1f2f6;border-radius:6px;padding:.05rem .4rem;color:var(--mute)}
+.empty{color:var(--mute);padding:2rem;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:12px}
+.log{background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:10px;white-space:pre-wrap;word-break:break-word;font:12.5px/1.45 ui-monospace,Consolas,monospace;max-height:55vh;overflow:auto;margin:1rem 0}
+dialog{border:0;border-radius:14px;padding:1rem;width:min(900px,94vw);box-shadow:0 20px 60px #0004}
+dialog::backdrop{background:#0006}.dhead{display:flex;justify-content:space-between;align-items:center}
+#toast{position:fixed;right:1rem;bottom:1rem;display:grid;gap:.5rem;z-index:20}
+#toast div{background:#111827;color:#fff;padding:.6rem .9rem;border-radius:8px;box-shadow:0 6px 20px #0003}
+#toast div.err{background:var(--bad)}
+a{color:var(--brand)}

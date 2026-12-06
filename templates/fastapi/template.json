@@ -1,0 +1,11 @@
+{
+  "label": "Python API (FastAPI)",
+  "description": "FastAPI with auto-generated OpenAPI docs at /docs. Good for AI apps and backend services.",
+  "runtime": "Python 3.12 / FastAPI",
+  "category": "Backend",
+  "order": 40,
+  "route": { "service": "app", "port": 8000 },
+  "services": { "app": { "build": "." } },
+  "addonDirs": [{ "dir": "_shared/fastapi", "root": "" }],
+  "addons": ["postgresql", "mysql", "mongodb", "redis", "sqlite", "jwt", "websocket", "s3", "testing"]
+}

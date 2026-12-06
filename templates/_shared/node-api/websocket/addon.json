@@ -1,0 +1,3 @@
+{ "label": "WebSocket", "description": "Echo endpoint at /ws",
+  "npm": { "ws": "^8.18.0" },
+  "inject": { "IMPORTS": ["import * as websocket from './features/websocket.js';"], "USES": ["  websocket,"] } }

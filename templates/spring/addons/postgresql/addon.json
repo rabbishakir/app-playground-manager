@@ -1,0 +1,5 @@
+{ "label": "PostgreSQL", "description": "Dedicated database on the shared server (JDBC)", "group": "database", "needs": ["postgres"],
+  "env": { "SPRING_DATASOURCE_URL": "@@PG_JDBC@@", "SPRING_DATASOURCE_USERNAME": "@@PG_USER@@", "SPRING_DATASOURCE_PASSWORD": "@@PG_PASSWORD@@" },
+  "inject": { "MVN_DEPS": [
+    "    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-jdbc</artifactId></dependency>",
+    "    <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId><scope>runtime</scope></dependency>"] } }

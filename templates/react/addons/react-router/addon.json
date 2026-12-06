@@ -1,0 +1,2 @@
+{ "label": "React Router", "description": "Client-side routing with an About page",
+  "npm": { "react-router-dom": "^7.1.0" } }

@@ -1,0 +1,20 @@
+{
+  "label": "Full-Stack App",
+  "description": "React (Vite + Tailwind) frontend + Node/Express API + PostgreSQL. Includes a working notes CRUD example.",
+  "runtime": "React + Node.js + PostgreSQL",
+  "category": "Full-stack",
+  "order": 35,
+  "include": [{ "template": "express", "to": "api/" }, { "template": "react", "to": "web/" }],
+  "needs": ["postgres"],
+  "forceAddons": ["postgresql", "notes"],
+  "addonDirs": [{ "dir": "_shared/node-api", "root": "api/" }],
+  "appPort": 3000,
+  "route": { "service": "web", "port": 80 },
+  "dbServices": ["api"],
+  "envServices": ["api"],
+  "services": {
+    "web": { "build": "./web", "depends_on": ["api"] },
+    "api": { "build": "./api" }
+  },
+  "addons": ["jwt", "redis", "swagger", "testing"]
+}

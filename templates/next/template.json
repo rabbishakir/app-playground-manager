@@ -1,0 +1,10 @@
+{
+  "label": "Next.js",
+  "description": "Next.js 15 App Router + TypeScript + Tailwind CSS, standalone production build.",
+  "runtime": "Next.js 15 / React 19",
+  "category": "Full-stack",
+  "order": 25,
+  "route": { "service": "app", "port": 3000 },
+  "services": { "app": { "build": "." } },
+  "addons": ["postgresql", "mysql", "redis", "sqlite", "testing"]
+}

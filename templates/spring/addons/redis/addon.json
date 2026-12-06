@@ -1,0 +1,4 @@
+{ "label": "Redis", "description": "Private Redis container for this project",
+  "env": { "SPRING_DATA_REDIS_HOST": "redis", "SPRING_DATA_REDIS_PORT": "6379", "SPRING_DATA_REDIS_PASSWORD": "@@SECRET:redis@@" },
+  "compose": { "services": { "redis": { "image": "redis:7-alpine", "command": ["redis-server", "--appendonly", "yes", "--requirepass", "@@SECRET:redis@@"], "volumes": ["redis_data:/data"] } }, "volumes": { "redis_data": {} } },
+  "inject": { "MVN_DEPS": ["    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-data-redis</artifactId></dependency>"] } }

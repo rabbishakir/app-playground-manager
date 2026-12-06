@@ -1,0 +1,4 @@
+{ "label": "PostgreSQL", "description": "Dedicated database on the shared server", "needs": ["postgres"],
+  "npm": { "pg": "^8.13.1" },
+  "env": { "DATABASE_URL": "@@PG_URL@@" },
+  "inject": { "IMPORTS": ["import * as postgresql from './features/postgresql.js';"], "USES": ["  postgresql,"] } }

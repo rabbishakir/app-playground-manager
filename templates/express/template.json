@@ -1,0 +1,11 @@
+{
+  "label": "Node.js API",
+  "description": "Express REST API with optional databases, auth, Swagger, WebSocket and S3 storage.",
+  "runtime": "Node.js 22 / Express",
+  "category": "Backend",
+  "order": 30,
+  "route": { "service": "app", "port": 3000 },
+  "services": { "app": { "build": "." } },
+  "addonDirs": [{ "dir": "_shared/node-api", "root": "" }],
+  "addons": ["postgresql", "mysql", "mongodb", "redis", "sqlite", "jwt", "swagger", "websocket", "s3", "testing"]
+}

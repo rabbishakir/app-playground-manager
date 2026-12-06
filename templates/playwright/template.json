@@ -1,0 +1,14 @@
+{
+  "label": "Playwright Tests",
+  "description": "TypeScript + Playwright browser tests. Runs on deploy and serves the HTML report on your domain.",
+  "runtime": "TypeScript / Playwright",
+  "category": "QA",
+  "kind": "job",
+  "order": 80,
+  "route": { "service": "tests", "port": 9323 },
+  "dbServices": [],
+  "services": { "tests": { "build": ".", "ipc": "host", "init": true } },
+  "env": { "BASE_URL": "https://example.com" },
+  "envServices": ["tests"],
+  "addons": []
+}

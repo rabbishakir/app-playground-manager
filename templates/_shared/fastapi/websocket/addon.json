@@ -1,0 +1,2 @@
+{ "label": "WebSocket", "description": "Echo endpoint at /ws",
+  "inject": { "IMPORTS": ["from app.features import ws"], "USES": ["    ws,"] } }

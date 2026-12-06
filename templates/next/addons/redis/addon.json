@@ -1,0 +1,4 @@
+{ "label": "Redis", "description": "Private Redis container for this project",
+  "npm": { "redis": "^4.7.0" },
+  "env": { "REDIS_URL": "redis://:@@SECRET:redis@@@redis:6379" },
+  "compose": { "services": { "redis": { "image": "redis:7-alpine", "command": ["redis-server", "--appendonly", "yes", "--requirepass", "@@SECRET:redis@@"], "volumes": ["redis_data:/data"] } }, "volumes": { "redis_data": {} } } }

@@ -1,0 +1,2 @@
+{ "label": "Tailwind CSS", "description": "Play CDN, fine for prototypes",
+  "inject": { "HEAD": ["  <script src=\"https://cdn.tailwindcss.com\"></script>"] } }

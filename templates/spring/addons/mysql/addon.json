@@ -1,0 +1,5 @@
+{ "label": "MySQL", "description": "Dedicated database on the shared server (JDBC)", "group": "database", "needs": ["mysql"],
+  "env": { "SPRING_DATASOURCE_URL": "@@MYSQL_JDBC@@", "SPRING_DATASOURCE_USERNAME": "@@MYSQL_USER@@", "SPRING_DATASOURCE_PASSWORD": "@@MYSQL_PASSWORD@@" },
+  "inject": { "MVN_DEPS": [
+    "    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-jdbc</artifactId></dependency>",
+    "    <dependency><groupId>com.mysql</groupId><artifactId>mysql-connector-j</artifactId><scope>runtime</scope></dependency>"] } }

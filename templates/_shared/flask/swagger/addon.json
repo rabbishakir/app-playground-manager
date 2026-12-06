@@ -1,0 +1,2 @@
+{ "label": "Swagger UI (flasgger)", "description": "API docs at /apidocs, generated from route docstrings",
+  "inject": { "PIP": ["flasgger>=0.9.7,<1"], "IMPORTS": ["from app.features import swagger"], "USES": ["    swagger,"] } }

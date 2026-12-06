@@ -1,0 +1,10 @@
+{
+  "label": "React",
+  "description": "React 19 + Vite + TypeScript + Tailwind CSS, built and served by nginx.",
+  "runtime": "React / Vite / TypeScript",
+  "category": "Frontend",
+  "order": 20,
+  "route": { "service": "app", "port": 80 },
+  "services": { "app": { "build": "." } },
+  "addons": ["react-router", "testing"]
+}

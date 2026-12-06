@@ -1,0 +1,4 @@
+{ "label": "MongoDB", "description": "Private MongoDB container for this project",
+  "env": { "MONGODB_URL": "mongodb://root:@@SECRET:mongo@@@mongo:27017/?authSource=admin" },
+  "compose": { "services": { "mongo": { "image": "mongo:7", "environment": { "MONGO_INITDB_ROOT_USERNAME": "root", "MONGO_INITDB_ROOT_PASSWORD": "@@SECRET:mongo@@" }, "volumes": ["mongo_data:/data/db"] } }, "volumes": { "mongo_data": {} } },
+  "inject": { "PIP": ["pymongo>=4.10,<5"], "IMPORTS": ["from app.features import mongodb"], "USES": ["    mongodb,"] } }

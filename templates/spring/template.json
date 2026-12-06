@@ -1,0 +1,10 @@
+{
+  "label": "Java App (Spring Boot)",
+  "description": "Spring Boot 3 REST app on Java 21, built with Maven. Includes Actuator health and a JUnit test.",
+  "runtime": "Java 21 / Spring Boot 3 / Maven",
+  "category": "Backend",
+  "order": 50,
+  "route": { "service": "app", "port": 8080 },
+  "services": { "app": { "build": "." } },
+  "addons": ["postgresql", "mysql", "redis", "swagger"]
+}

@@ -1,0 +1,24 @@
+{
+  "label": "QA Automation (Selenium)",
+  "description": "Java + Selenium + TestNG + Maven with a Selenium Chromium grid. Runs on deploy and serves the report on your domain.",
+  "runtime": "Java 21 / Selenium / TestNG",
+  "category": "QA",
+  "kind": "job",
+  "order": 85,
+  "route": { "service": "report", "port": 80 },
+  "dbServices": [],
+  "envServices": [],
+  "volumes": { "reports": {} },
+  "services": {
+    "selenium": { "image": "selenium/standalone-chromium:latest", "shm_size": "2gb" },
+    "runner": {
+      "build": ".",
+      "restart": "no",
+      "depends_on": ["selenium"],
+      "environment": { "SELENIUM_URL": "http://selenium:4444" },
+      "volumes": ["reports:/reports"]
+    },
+    "report": { "image": "nginx:alpine", "volumes": ["reports:/usr/share/nginx/html:ro"] }
+  },
+  "addons": []
+}

@@ -1,0 +1,4 @@
+{ "label": "JWT auth", "description": "Login endpoint + requireAuth middleware (credentials in .env)",
+  "npm": { "jsonwebtoken": "^9.0.2" },
+  "env": { "JWT_SECRET": "@@SECRET:jwt@@", "ADMIN_USER": "admin", "ADMIN_PASSWORD": "@@SECRET:admin@@" },
+  "inject": { "IMPORTS": ["import * as jwt from './features/jwt.js';"], "USES": ["  jwt,"] } }

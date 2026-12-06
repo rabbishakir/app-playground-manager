@@ -1,0 +1,4 @@
+{ "label": "Vitest + Testing Library", "description": "Unit/component tests (npm test)",
+  "npmDev": { "vitest": "^3.0.0", "jsdom": "^25.0.1", "@testing-library/react": "^16.1.0", "@testing-library/jest-dom": "^6.6.3" },
+  "scripts": { "test": "vitest run" },
+  "inject": { "TSTYPES": [", \"vitest/globals\""], "EXTRA": ["  test: { environment: 'jsdom', globals: true, setupFiles: './src/setupTests.ts' },"] } }

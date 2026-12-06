@@ -1,0 +1,10 @@
+{
+  "label": "Static Web",
+  "description": "Plain HTML, CSS and JavaScript served by nginx. Good for calculators and small tools.",
+  "runtime": "HTML / CSS / JS",
+  "category": "Frontend",
+  "order": 10,
+  "route": { "service": "app", "port": 80 },
+  "services": { "app": { "build": "." } },
+  "addons": ["bootstrap", "jquery", "tailwind"]
+}

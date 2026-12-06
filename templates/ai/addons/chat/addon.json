@@ -1,0 +1,2 @@
+{ "label": "Chat endpoint", "description": "POST /api/chat → Claude Messages API",
+  "inject": { "PIP": ["httpx>=0.27,<1"], "IMPORTS": ["from app.features import chat"], "USES": ["    chat,"] } }

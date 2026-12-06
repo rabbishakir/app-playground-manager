@@ -1,0 +1,1 @@
+{ "label": "SQLite (default)", "description": "File database on a persistent volume", "group": "database" }

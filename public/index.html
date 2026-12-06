@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Playground</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">▲</span> App Playground</div>
+  <nav>
+    <button class="tab active" data-tab="projects">Projects</button>
+    <button class="tab" data-tab="new">New project</button>
+  </nav>
+</header>
+<main>
+  <section id="tab-projects">
+    <div class="row"><h1>Projects</h1><button id="refresh" class="ghost">Refresh</button></div>
+    <div id="projects" class="projects"></div>
+  </section>
+
+  <section id="tab-new" hidden>
+    <h1>New project</h1>
+    <h2>1. Pick a template</h2>
+    <div id="templates" class="grid"></div>
+    <div id="config" hidden>
+      <h2>2. Configure</h2>
+      <div class="form">
+        <label>Project name<input id="name" placeholder="my-app" autocomplete="off"></label>
+        <label>Domain<input id="domain" placeholder="my-app.example.com" autocomplete="off"></label>
+      </div>
+      <p class="hint" id="domainHint"></p>
+      <h2>3. Add-ons</h2>
+      <div id="addons" class="addons"></div>
+      <h2>4. Options</h2>
+      <label class="check"><input type="checkbox" id="deploy" checked> Build and start it right away</label>
+      <label class="check" id="protectRow"><input type="checkbox" id="protect"> Require the playground login to open the app</label>
+      <div class="actions"><button id="create" class="primary">Create project</button></div>
+    </div>
+    <pre id="createLog" class="log" hidden></pre>
+  </section>
+</main>
+
+<dialog id="logDialog">
+  <div class="dhead"><strong id="logTitle"></strong><button class="ghost" id="logClose">Close</button></div>
+  <pre id="logBody" class="log"></pre>
+</dialog>
+<div id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

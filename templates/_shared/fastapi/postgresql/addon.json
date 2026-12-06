@@ -1,0 +1,3 @@
+{ "label": "PostgreSQL", "description": "Dedicated database on the shared server (psycopg)", "needs": ["postgres"],
+  "env": { "DATABASE_URL": "@@PG_URL@@" },
+  "inject": { "PIP": ["psycopg[binary]>=3.2,<4"], "IMPORTS": ["from app.features import postgresql"], "USES": ["    postgresql,"] } }

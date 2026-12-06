@@ -1,0 +1,2 @@
+{ "label": "Automated tests", "description": "pytest with the Flask test client",
+  "inject": { "PIP": ["pytest>=8,<9"] } }
