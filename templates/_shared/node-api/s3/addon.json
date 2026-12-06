@@ -1,7 +1,44 @@
-{ "label": "S3 storage (MinIO)", "description": "Private S3-compatible object store",
-  "npm": { "@aws-sdk/client-s3": "^3.700.0" },
-  "env": { "S3_ENDPOINT": "http://minio:9000", "S3_ACCESS_KEY": "minio", "S3_SECRET_KEY": "@@SECRET:minio@@", "S3_BUCKET": "@@SLUG@@", "S3_REGION": "us-east-1" },
+{
+  "label": "S3 storage (Cloudserver)",
+  "description": "Private S3-compatible object store (Zenko CloudServer)",
+  "npm": {
+    "@aws-sdk/client-s3": "^3.700.0"
+  },
+  "env": {
+    "S3_ENDPOINT": "http://s3:8000",
+    "S3_ACCESS_KEY": "accessKey1",
+    "S3_SECRET_KEY": "@@SECRET:s3@@",
+    "S3_BUCKET": "@@SLUG@@",
+    "S3_REGION": "us-east-1"
+  },
   "compose": {
-    "services": { "minio": { "image": "quay.io/minio/minio:latest", "command": ["server", "/data"], "environment": { "MINIO_ROOT_USER": "minio", "MINIO_ROOT_PASSWORD": "@@SECRET:minio@@" }, "volumes": ["minio_data:/data"] } },
-    "volumes": { "minio_data": {} } },
-  "inject": { "IMPORTS": ["import * as s3 from './features/s3.js';"], "USES": ["  s3,"] } }
+    "services": {
+      "s3": {
+        "image": "zenko/cloudserver:latest",
+        "environment": {
+          "SCALITY_ACCESS_KEY_ID": "accessKey1",
+          "SCALITY_SECRET_ACCESS_KEY": "@@SECRET:s3@@",
+          "S3DATA": "file",
+          "S3METADATA": "file",
+          "REMOTE_MANAGEMENT_DISABLE": "1"
+        },
+        "volumes": [
+          "s3_data:/usr/src/app/localData",
+          "s3_meta:/usr/src/app/localMetadata"
+        ]
+      }
+    },
+    "volumes": {
+      "s3_data": {},
+      "s3_meta": {}
+    }
+  },
+  "inject": {
+    "IMPORTS": [
+      "import * as s3 from './features/s3.js';"
+    ],
+    "USES": [
+      "  s3,"
+    ]
+  }
+}
