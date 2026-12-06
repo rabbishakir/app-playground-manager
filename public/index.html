@@ -3,50 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>App Playground</title>
+<title>Playground: projects and templates</title>
+<meta name="description" content="Create a project from a template and manage what is running on this server.">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header>
-  <div class="brand"><span class="logo">▲</span> App Playground</div>
-  <nav>
-    <button class="tab active" data-tab="projects">Projects</button>
-    <button class="tab" data-tab="new">New project</button>
-  </nav>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#/projects" aria-label="Playground, projects">Playground</a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#/projects" data-route="projects">Projects</a>
+      <a href="#/new" data-route="new">New project</a>
+    </nav>
+    <span class="bar-host num" id="host"></span>
+  </div>
 </header>
-<main>
-  <section id="tab-projects">
-    <div class="row"><h1>Projects</h1><button id="refresh" class="ghost">Refresh</button></div>
-    <div id="projects" class="projects"></div>
+
+<main id="main">
+  <section id="view-projects" aria-labelledby="projects-title" hidden>
+    <div class="head">
+      <h1 id="projects-title">Projects</h1>
+      <span class="count num" id="count" aria-live="polite"></span>
+      <a class="btn primary" href="#/new">New project</a>
+    </div>
+    <div class="tools" id="tools" hidden>
+      <label class="search"><span class="visually-hidden">Search projects</span>
+        <input id="q" type="search" name="q" placeholder="Search by name, domain or template" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="seg" role="group" aria-label="Filter by state" id="seg"></div>
+    </div>
+    <div id="projects" aria-busy="true"></div>
   </section>
 
-  <section id="tab-new" hidden>
-    <h1>New project</h1>
-    <h2>1. Pick a template</h2>
-    <div id="templates" class="grid"></div>
-    <div id="config" hidden>
-      <h2>2. Configure</h2>
-      <div class="form">
-        <label>Project name<input id="name" placeholder="my-app" autocomplete="off"></label>
-        <label>Domain<input id="domain" placeholder="my-app.example.com" autocomplete="off"></label>
-      </div>
-      <p class="hint" id="domainHint"></p>
-      <h2>3. Add-ons</h2>
-      <div id="addons" class="addons"></div>
-      <h2>4. Options</h2>
-      <label class="check"><input type="checkbox" id="deploy" checked> Build and start it right away</label>
-      <label class="check" id="protectRow"><input type="checkbox" id="protect"> Require the playground login to open the app</label>
-      <div class="actions"><button id="create" class="primary">Create project</button></div>
+  <section id="view-new" aria-labelledby="new-title" hidden>
+    <div class="head">
+      <h1 id="new-title">New project</h1>
     </div>
-    <pre id="createLog" class="log" hidden></pre>
+    <div class="split">
+      <div class="picker">
+        <h2 id="pick-title">Template</h2>
+        <div id="templates" aria-busy="true"></div>
+      </div>
+      <form class="panel" id="form" aria-labelledby="cfg-title" novalidate>
+        <h2 id="cfg-title">Configure</h2>
+        <div id="cfg-empty" class="empty-inline">Choose a template on the left to name the project and pick its add-ons.</div>
+        <div id="cfg" hidden>
+          <p class="chosen" id="chosen"></p>
+          <div class="field">
+            <label for="name">Project name</label>
+            <input id="name" name="name" placeholder="my-app" autocomplete="off" spellcheck="false" required>
+          </div>
+          <div class="field">
+            <label for="domain">Domain</label>
+            <input id="domain" name="domain" class="mono" placeholder="my-app.example.com" autocomplete="off" spellcheck="false" inputmode="url">
+            <p class="help" id="domainHint"></p>
+          </div>
+          <fieldset class="field" id="addonsBox">
+            <legend>Add-ons</legend>
+            <div id="addons"></div>
+          </fieldset>
+          <div class="field opts">
+            <label class="check"><input type="checkbox" id="deploy" checked><span>Build and start it right away</span></label>
+            <label class="check" id="protectRow"><input type="checkbox" id="protect"><span>Require the playground login to open the app</span></label>
+          </div>
+          <p class="form-err" id="formErr" role="alert" hidden></p>
+          <button type="submit" class="btn primary wide" id="create">Create project</button>
+        </div>
+        <div id="runbox" class="runbox" hidden>
+          <div class="runhead"><strong id="runTitle">Creating</strong><span id="runState" class="stamp"></span></div>
+          <pre class="log" id="createLog" tabindex="0" aria-label="Create log"></pre>
+          <div class="runacts" id="runActs" hidden>
+            <a class="btn primary" href="#/projects">View projects</a>
+            <button type="button" class="btn" id="again">Create another</button>
+          </div>
+        </div>
+      </form>
+    </div>
   </section>
 </main>
 
-<dialog id="logDialog">
-  <div class="dhead"><strong id="logTitle"></strong><button class="ghost" id="logClose">Close</button></div>
-  <pre id="logBody" class="log"></pre>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet-head">
+    <div><strong id="sheetTitle"></strong><span id="sheetState" class="stamp"></span></div>
+    <button type="button" class="btn" id="sheetClose">Close</button>
+  </div>
+  <pre class="log" id="sheetBody" tabindex="0"></pre>
 </dialog>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="/app.js"></script>
 </body>
 </html>
