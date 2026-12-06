@@ -1,4 +1,4 @@
 { "label": "S3 storage (MinIO)", "description": "Private S3-compatible object store (boto3)",
   "env": { "S3_ENDPOINT": "http://minio:9000", "S3_ACCESS_KEY": "minio", "S3_SECRET_KEY": "@@SECRET:minio@@", "S3_BUCKET": "@@SLUG@@", "S3_REGION": "us-east-1" },
-  "compose": { "services": { "minio": { "image": "minio/minio:latest", "command": ["server", "/data"], "environment": { "MINIO_ROOT_USER": "minio", "MINIO_ROOT_PASSWORD": "@@SECRET:minio@@" }, "volumes": ["minio_data:/data"] } }, "volumes": { "minio_data": {} } },
+  "compose": { "services": { "minio": { "image": "quay.io/minio/minio:latest", "command": ["server", "/data"], "environment": { "MINIO_ROOT_USER": "minio", "MINIO_ROOT_PASSWORD": "@@SECRET:minio@@" }, "volumes": ["minio_data:/data"] } }, "volumes": { "minio_data": {} } },
   "inject": { "PIP": ["boto3>=1.35,<2"], "IMPORTS": ["from app.features import storage"], "USES": ["    storage,"] } }
