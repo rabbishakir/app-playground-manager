@@ -20,7 +20,8 @@
           "SCALITY_SECRET_ACCESS_KEY": "@@SECRET:s3@@",
           "S3DATA": "file",
           "S3METADATA": "file",
-          "REMOTE_MANAGEMENT_DISABLE": "1"
+          "REMOTE_MANAGEMENT_DISABLE": "1",
+          "ENDPOINT": "s3"
         },
         "volumes": [
           "s3_data:/usr/src/app/localData",
