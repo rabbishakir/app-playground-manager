@@ -1,0 +1,49 @@
+#!/bin/bash
+# Server half of link-project.ps1. Installed as /usr/local/bin/playground-git.
+#   playground-git key  <slug>                           create (once) and print the repo's deploy key
+#   playground-git push <slug> <owner> <author> <email>  commit the project the first time and push it
+set -euo pipefail
+
+cmd=${1:?usage: playground-git key|push <slug>}
+slug=${2:?project name missing}
+[[ $slug =~ ^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$ ]] || { echo "Bad project name: $slug" >&2; exit 2; }
+dir=/srv/projects/$slug
+key=/root/.ssh/deploy_$slug
+[[ -f $dir/app.config.json ]] || { echo "No project at $dir" >&2; exit 3; }
+
+case $cmd in
+  key)
+    [[ -f $key ]] || ssh-keygen -q -t ed25519 -N '' -C "playground-$slug" -f "$key"
+    cat "$key.pub"
+    ;;
+  push)
+    owner=${3:?}; author=${4:?}; email=${5:?}
+    cd "$dir"
+    [[ -d .git ]] || git init -q -b main
+    git config core.sshCommand "ssh -i $key -o IdentitiesOnly=yes"
+    git config user.name "$author"
+    git config user.email "$email"
+    grep -qxF '.env.*' .git/info/exclude 2>/dev/null || printf '.env\n.env.*\n!.env.example\n' >> .git/info/exclude
+    url=git@github.com:$owner/$slug.git
+    git remote set-url origin "$url" 2>/dev/null || git remote add origin "$url"
+
+    if ! git rev-parse -q --verify HEAD >/dev/null; then
+      git add -A
+      # Stop if any password from an .env file ended up in a file about to be committed.
+      while IFS='=' read -r name value; do
+        [[ $name =~ (SECRET|PASSWORD|TOKEN|KEY) || $value =~ ://[^/]*:[^/]+@ ]] || continue
+        (( ${#value} >= 12 )) || continue
+        if files=$(git grep --cached -lF -e "$value"); then
+          echo "Not pushed: the value of $name from .env is also in: $files" >&2
+          git rm -r -q --cached .
+          exit 4
+        fi
+      done < <(find . -name .env -not -path '*/node_modules/*' -exec cat {} +)
+      git commit -q -m "Initial project"
+    fi
+    git push -q -u origin HEAD
+    ;;
+  *)
+    echo "Unknown command: $cmd" >&2; exit 2
+    ;;
+esac
